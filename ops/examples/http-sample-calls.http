@@ -1,0 +1,17 @@
+### Presign
+POST http://<IP_PUBLICA>/api/presign
+Content-Type: application/json
+
+{ "filename":"test.pdf", "mime":"application/pdf" }
+
+### Ingest (usa el key devuelto en presign; subir antes a S3 con el URL presignado)
+POST http://<IP_PUBLICA>/api/ingest
+Content-Type: application/json
+
+{ "s3_key": "raw/1699632000-xxxx-xxxx.pdf" }
+
+### Consultar invoice (usa job_id o invoice_id)
+GET http://<IP_PUBLICA>/api/invoices/<INVOICE_ID>
+
+### Analytics
+GET http://<IP_PUBLICA>/api/analytics/spend-by-month?from=2025-01&to=2025-12

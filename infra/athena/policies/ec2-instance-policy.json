@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:ListBucket"],
+      "Resource":["arn:aws:s3:::tu-bucket-invoices","arn:aws:s3:::tu-bucket-invoices/*"] },
+    { "Effect":"Allow","Action":["dynamodb:PutItem","dynamodb:UpdateItem","dynamodb:GetItem","dynamodb:Query"],
+      "Resource":"arn:aws:dynamodb:us-east-1:645888963933:table/Invoices" },
+    { "Effect":"Allow","Action":["textract:StartExpenseAnalysis","textract:GetExpenseAnalysis"],"Resource":"*" },
+    { "Effect":"Allow","Action":["sns:Subscribe","sns:ConfirmSubscription"],"Resource":"*" },
+    { "Effect":"Allow","Action":["athena:StartQueryExecution","athena:GetQueryExecution","athena:GetQueryResults"],"Resource":"*" }
+  ]
+}

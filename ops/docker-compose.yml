@@ -1,0 +1,8 @@
+version: "3.9"
+services:
+  api:
+    build: ./apps/api
+    container_name: mvp-api
+    ports: ["80:8000"]          # expone http:80
+    env_file: ./.env            # variables abajo
+    restart: unless-stopped
